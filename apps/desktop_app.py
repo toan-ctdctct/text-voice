@@ -1,5 +1,5 @@
 """
-CIT Voice Studio - Desktop App Launcher (PyWebView + FastAPI + VieNeu-TTS)
+Text-Voice - Desktop App Launcher (PyWebView + FastAPI + VieNeu-TTS)
 ========================================================================
 Tự động khởi chạy Backend AI ngầm và mở cửa sổ ứng dụng Desktop Native.
 Không cần cài đặt Node.js hay Rust khi chạy hoặc đóng gói.
@@ -117,7 +117,7 @@ from apps.server_settings import setup_port
 from apps import remote_access
 from apps.single_instance import SingleInstance, bring_window_to_front
 
-WINDOW_TITLE = "CIT Voice Studio - AI Text to Speech"
+WINDOW_TITLE = "Text-Voice - AI Text to Speech"
 _instance = SingleInstance()
 
 PORT = setup_port()
@@ -629,7 +629,7 @@ def _run_in_browser(reason=None) -> None:
     if not opened:
         # Hết đường tự động - phải cho người dùng thấy địa chỉ, không được im lặng.
         _show_error(
-            "CIT Voice Studio",
+            "Text-Voice",
             _msg(
                 "Không mở được cửa sổ ứng dụng lẫn trình duyệt.\n\n"
                 f"Hãy tự mở địa chỉ này bằng trình duyệt:\n{BACKEND_URL}\n\n"
@@ -721,10 +721,10 @@ def _is_only_instance() -> bool:
     if _instance.acquire():  # bản kia vừa tắt xong
         return True
     splash_close()
-    _show_error("CIT Voice Studio", _msg(
-        "CIT Voice Studio đang mở nhưng không phản hồi.\n\n"
+    _show_error("Text-Voice", _msg(
+        "Text-Voice đang mở nhưng không phản hồi.\n\n"
         "Hãy tìm cửa sổ ở thanh tác vụ, hoặc tắt ứng dụng trong Task Manager rồi mở lại.",
-        "CIT Voice Studio is already running but is not responding.\n\n"
+        "Text-Voice is already running but is not responding.\n\n"
         "Look for its window on the taskbar, or end it in Task Manager and open it again.",
     ))
     return False
@@ -751,7 +751,7 @@ def main():
         listener = _reserve_listener(PORT)
     except Exception as e:
         splash_close()
-        _show_error("CIT Voice Studio", _msg(f"Không khởi động được: {e}", f"Could not start: {e}"))
+        _show_error("Text-Voice", _msg(f"Không khởi động được: {e}", f"Could not start: {e}"))
         return
     PORT = listener.getsockname()[1]
     BACKEND_URL = f"http://127.0.0.1:{PORT}"
@@ -764,7 +764,7 @@ def main():
         reason = str(_BACKEND_ERROR) if _BACKEND_ERROR else _msg(
             "Server không phản hồi kịp.", "The server did not respond in time.")
         _show_error(
-            _msg("CIT Voice Studio - Không khởi động được", "CIT Voice Studio - Could not start"),
+            _msg("Text-Voice - Không khởi động được", "Text-Voice - Could not start"),
             _msg(
                 "Không mở được server nội bộ.\n\n"
                 f"Chi tiết: {reason}\n\n"
@@ -832,7 +832,7 @@ def main():
     #    Backend WebView2 của PyWebView nằm trong platforms/winforms.py nên vẫn cần
     #    pythonnet - lỗi ở đây không được làm chết ứng dụng.
     try:
-        log("[Desktop App] Mở cửa sổ CIT Voice Studio...")
+        log("[Desktop App] Mở cửa sổ Text-Voice...")
         desktop_api = DesktopApi()
         # Kep cua so vao vung lam viec that. Doc duoc thi tu tinh, khong doc duoc thi
         # de pywebview tu xu (CenterScreen) - van chay, chi la co the hoi lech.

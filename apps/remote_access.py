@@ -206,7 +206,7 @@ class RemoteAccessMiddleware:
         path = scope.get("path", "")
         state = current()
         if not state["enabled"]:
-            await _deny(scope, send, 403, "Truy cập từ máy khác đang tắt. Bật trong Cài đặt của CIT Voice Studio.")
+            await _deny(scope, send, 403, "Truy cập từ máy khác đang tắt. Bật trong Cài đặt của Text-Voice.")
             return
         if path not in PUBLIC_PATHS and path not in DOC_PATHS:
             await _deny(scope, send, 404, "Không tìm thấy.")
@@ -231,7 +231,7 @@ async def _deny(scope, send, status: int, detail: str) -> None:
         (b"access-control-allow-origin", b"*"),
     ]
     if status == 401:
-        headers.append((b"www-authenticate", b'Bearer realm="CIT Voice Studio"'))
+        headers.append((b"www-authenticate", b'Bearer realm="Text-Voice"'))
     await send({"type": "http.response.start", "status": status, "headers": headers})
     await send({"type": "http.response.body", "body": body})
 

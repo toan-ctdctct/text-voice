@@ -51,7 +51,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({
 
         {/* Title & Description */}
         <h2 className="mb-1.5 flex items-center gap-2 font-bold text-foreground text-xl tracking-tight">
-          <span>CIT Voice Studio</span>
+          <span>Text-Voice</span>
         </h2>
         <p className="mb-6 text-muted-foreground text-xs">
           {t(

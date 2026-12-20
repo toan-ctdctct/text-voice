@@ -1,11 +1,11 @@
 @echo off
 setlocal enabledelayedexpansion
-title Build CIT Voice Studio Standalone Desktop App (.exe)
+title Build Text-Voice Standalone Desktop App (.exe)
 cd /d "%~dp0.."
 
 echo ================================================================
-echo       DONG GOI CIT VOICE STUDIO THANH FILE DESKTOP .EXE
-echo       Tac gia: Cuong IT (https://me.cuongit.net)
+echo       DONG GOI TEXT-VOICE THANH FILE DESKTOP .EXE
+echo       Tac gia: Vo Song Toan - Lien he: 0943070785
 echo ================================================================
 echo.
 
@@ -58,14 +58,14 @@ if %errorlevel% neq 0 (
     exit /b 1
 )
 echo.
-echo [+] Buoc 3/3: Dang tien hanh dong goi thanh thu muc dist/CIT-Voice-Studio...
+echo [+] Buoc 3/3: Dang tien hanh dong goi thanh thu muc dist/Text-Voice...
 
 :: Dong ung dung neu dang chay de tranh bi lock file
-taskkill /f /im CIT-Voice-Studio.exe >nul 2>&1
+taskkill /f /im Text-Voice.exe >nul 2>&1
 
 :: Don dep va tao truoc thu muc build de tranh loi FileNotFoundError
 if exist "build" rmdir /s /q "build" >nul 2>&1
-if not exist "build\CIT-Voice-Studio" mkdir "build\CIT-Voice-Studio"
+if not exist "build\Text-Voice" mkdir "build\Text-Voice"
 
 :: LUU Y ve danh sach --collect-all duoi day:
 ::  - pythonnet: hook mac dinh cua PyInstaller CHI gom Python.Runtime.dll (1/99 file),
@@ -80,7 +80,7 @@ if not exist "build\CIT-Voice-Studio" mkdir "build\CIT-Voice-Studio"
 :: goc tren truoc khi cua so chinh hien. Manifest nay THAY ban mac dinh cua PyInstaller,
 :: nen giu supportedOS + longPathAware trong do.
 ".venv\Scripts\pyinstaller.exe" --clean --noconfirm --onedir --windowed ^
-    --name "CIT-Voice-Studio" ^
+    --name "Text-Voice" ^
     --paths "src" ^
     --add-binary "%CIT_UV_EXE%;tools" ^
     --exclude-module "torch" ^
@@ -136,16 +136,10 @@ if %errorlevel% neq 0 (
 )
 
 :: 4. Chep mo hinh kem san canh file .exe (neu co)
-::    Chep THEO DANH SACH trong apps\model_catalog.py (Turbo int8 + codec MOSS,
-::    ~312 MB), khong chep ca thu muc models\: truoc day robocopy chep moi thu trong
-::    cache may dev tru vai thu muc da biet, nen ban 1.0.1 suyt mang theo ~650 MB mo
-::    hinh Kokoro cua nhanh khac. Giong nhan ban cua may dev (custom_voices_*.json,
-::    giong nguoi that) cung khong bao gio lot vao. Mo hinh khac (Nano, fp32) nguoi
-::    dung tai trong Cai dat.
 if exist "models\hf_cache" (
     echo.
     echo [+] Dang chep mo hinh VieNeu-TTS-v3-Turbo int8 vao ban dong goi...
-    ".venv\Scripts\python.exe" scripts\copy_release_models.py "dist\CIT-Voice-Studio\models"
+    ".venv\Scripts\python.exe" scripts\copy_release_models.py "dist\Text-Voice\models"
     if !errorlevel! neq 0 (
         echo [ERROR] Chep mo hinh that bai.
         if not "%1"=="--no-pause" pause
@@ -158,40 +152,38 @@ if exist "models\hf_cache" (
 )
 
 :: 4b. Chep cong cu chan doan sang canh .exe
-::     Ban --windowed khong co console, nen khi may khach loi thi day la cach duy
-::     nhat lay duoc thong tin ve.
-copy /y "packaging\windows\chan-doan.bat" "dist\CIT-Voice-Studio\" >nul 2>&1
-copy /y "packaging\windows\chan-doan.ps1" "dist\CIT-Voice-Studio\" >nul 2>&1
+copy /y "packaging\windows\chan-doan.bat" "dist\Text-Voice\" >nul 2>&1
+copy /y "packaging\windows\chan-doan.ps1" "dist\Text-Voice\" >nul 2>&1
 :: Apache 2.0 buoc kem ban LICENSE khi PHAT HANH LAI, ke ca phat hanh dang nhi
 :: phan (dieu 4a). NOTICE ghi cong tac gia goc VieNeu-TTS (dieu 4d).
-copy /y "LICENSE" "dist\CIT-Voice-Studio\" >nul 2>&1
-copy /y "NOTICE" "dist\CIT-Voice-Studio\" >nul 2>&1
+copy /y "LICENSE" "dist\Text-Voice\" >nul 2>&1
+copy /y "NOTICE" "dist\Text-Voice\" >nul 2>&1
 :: Giay phep cac thu vien di kem (co LGPL cua bo ma MP3) va tuyen bo quyen rieng tu.
-copy /y "THIRD-PARTY-NOTICES.md" "dist\CIT-Voice-Studio\" >nul 2>&1
-copy /y "PRIVACY.md" "dist\CIT-Voice-Studio\" >nul 2>&1
-copy /y "DIEU-KHOAN.md" "dist\CIT-Voice-Studio\" >nul 2>&1
-copy /y "TERMS.en.md" "dist\CIT-Voice-Studio\" >nul 2>&1
-copy /y "docs\cit-voice-studio.md" "dist\CIT-Voice-Studio\" >nul 2>&1
-copy /y "docs\cit-voice-studio.en.md" "dist\CIT-Voice-Studio\" >nul 2>&1
+copy /y "THIRD-PARTY-NOTICES.md" "dist\Text-Voice\" >nul 2>&1
+copy /y "PRIVACY.md" "dist\Text-Voice\" >nul 2>&1
+copy /y "DIEU-KHOAN.md" "dist\Text-Voice\" >nul 2>&1
+copy /y "TERMS.en.md" "dist\Text-Voice\" >nul 2>&1
+copy /y "docs\cit-voice-studio.md" "dist\Text-Voice\" >nul 2>&1
+copy /y "docs\cit-voice-studio.en.md" "dist\Text-Voice\" >nul 2>&1
 
 :: 5. Don dep thu muc build tam thoi
 if exist "build" rmdir /s /q "build"
-if exist "CIT-Voice-Studio.spec" del /f /q "CIT-Voice-Studio.spec"
+if exist "Text-Voice.spec" del /f /q "Text-Voice.spec"
 
 echo.
 echo ================================================================
 echo  [SUCCESS] DONG GOI THANH CONG!
 echo.
 echo  Thu muc ung dung danh cho nguoi dung cuoi:
-echo    ^> dist\CIT-Voice-Studio\
+echo    ^> dist\Text-Voice\
 echo.
 echo  File chay ung dung truc tiep (.exe):
-echo    ^> dist\CIT-Voice-Studio\CIT-Voice-Studio.exe
+echo    ^> dist\Text-Voice\Text-Voice.exe
 echo.
-echo  Ban chi can nen thu muc dist\CIT-Voice-Studio thanh file .zip 
+echo  Ban chi can nen thu muc dist\Text-Voice thanh file .zip 
 echo  va gui cho nguoi dung la ho co the su dung ngay!
 echo ================================================================
 
-:: Tu dong mo thu muc dist\CIT-Voice-Studio de nguoi dung thay ngay
-if not "%1"=="--no-pause" explorer "dist\CIT-Voice-Studio"
+:: Tu dong mo thu muc dist\Text-Voice de nguoi dung thay ngay
+if not "%1"=="--no-pause" explorer "dist\Text-Voice"
 if not "%1"=="--no-pause" pause

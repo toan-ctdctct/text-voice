@@ -272,7 +272,7 @@ def install_deps(on_progress: Optional[Callable[[str], None]] = None,
     if not uv:
         raise RuntimeError(
             "Bản ứng dụng thiếu công cụ cài bộ tách âm cho Kokoro. "
-            "Hãy cập nhật hoặc cài lại bản CIT Voice Studio mới nhất."
+            "Hãy cập nhật hoặc cài lại bản Text-Voice mới nhất."
         )
     run = _runner(check)
 
@@ -348,7 +348,7 @@ def install_pack(code: str, on_progress: Optional[Callable[[str], None]] = None,
     if not uv:
         raise RuntimeError(
             f"Bản ứng dụng thiếu công cụ cài bộ tách âm {ten}. "
-            "Hãy cập nhật hoặc cài lại bản CIT Voice Studio mới nhất."
+            "Hãy cập nhật hoặc cài lại bản Text-Voice mới nhất."
         )
     run = _runner(check)
     venv = venv_dir()

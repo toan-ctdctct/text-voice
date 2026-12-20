@@ -115,7 +115,7 @@ def _download(version: str, installer: dict) -> None:
             need = (installer["size"] + DISK_MARGIN_BYTES) / 1024 ** 3
             raise RuntimeError(f"Ổ đĩa không đủ chỗ trống: cần khoảng {need:.1f} GB.")
         request = urllib.request.Request(installer["url"], headers={
-            "User-Agent": f"CIT-Voice-Studio/{APP_VERSION}",
+            "User-Agent": f"Text-Voice/{APP_VERSION}",
         })
         h = hashlib.sha256()
         done = 0

@@ -1,6 +1,7 @@
-# Terms of use - CIT Voice Studio
+# Terms of use - Text-Voice
 
 Terms version: **1.3**
+Author / Maintainer: **Võ Song Toàn** — Contact Phone: **0943070785**
 
 This is an English translation provided for convenience. If it differs from the
 Vietnamese version (DIEU-KHOAN.md), the Vietnamese version prevails.
@@ -11,7 +12,8 @@ the app.
 
 ## 1. The app and your data
 
-CIT Voice Studio is free, open-source (Apache-2.0) software that turns text into speech.
+Text-Voice is free, open-source (Apache-2.0) software that turns text into speech,
+customized from CIT Voice Studio (Cường IT, Apache-2.0).
 It uses third-party voice models:
 
 - **VieNeu-TTS** (by Phạm Nguyễn Ngọc Bảo, Apache-2.0 license) for Vietnamese, included
@@ -27,8 +29,8 @@ It uses third-party voice models:
   PyPI, which includes components under the GPL-3.0 license (phonemizer, espeak-ng);
   these components are not included in the installer.
 
-The models belong to their authors. CIT Voice Studio is an independent app, not an official
-product of VieNeu-TTS, Blaze AI, ZeroWeight AI, Supertone or Kokoro. The app runs **entirely on your computer**:
+The models belong to their authors. Text-Voice is an independent app, not an official
+product of CIT Voice Studio, VieNeu-TTS, Blaze AI, ZeroWeight AI, Supertone or Kokoro. The app runs **entirely on your computer**:
 it does not collect or send any text, audio or personal information. The author does not
 receive, see or control the content you create.
 
@@ -87,17 +89,17 @@ remove** it. When publishing, you must clearly state that the voice is
   (for example: video dubbing, podcasts, audiobooks), including when you let other software use the API
   on your computer.
 - The app is provided **free of charge and "as is"**, without any warranty.
-  To the extent permitted by law, the author of CIT Voice Studio and the authors of the models
+  To the extent permitted by law, the authors of Text-Voice, CIT Voice Studio and the models
   (VieNeu-TTS, Blaze AI, ZeroWeight AI, Supertone, Kokoro) are not liable for the content you create, or for any
   legal issues or damage arising from the use of the app.
 - These limitations do not exclude any obligations or liability that the law imposes
   on the app's author or any other party involved.
 
-## 7. General terms
+## 7. General terms & Contact
 
 You may use the app free of charge for personal and commercial purposes, within
-these terms. The name and logo "CIT Voice Studio" belong to the author. These terms may
+these terms and the included Apache License 2.0. These terms may
 be updated; the app will then ask you to agree again.
 
-**See also** privacy, third-party licenses and bug reports at:
-https://github.com/Cuongyd196/cit-voice-studio
+**Text-Voice Support Contact:** Võ Song Toàn — Phone: **0943070785**
+**Upstream Open-Source Repository (Apache-2.0):** https://github.com/Cuongyd196/cit-voice-studio

@@ -228,7 +228,7 @@ export const UpdateDialog: React.FC<{
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="font-bold text-base text-foreground" id={titleId}>
-                CIT Voice Studio
+                Text-Voice
               </h2>
               <span className="update-dialog-badge">{t("Cập nhật")}</span>
             </div>
@@ -416,15 +416,14 @@ export const SidebarFooter: React.FC<{
   <footer className="studio-sidebar-footer">
     <div className="studio-sidebar-credit">
       <span>
-        by{" "}
+        <span className="font-bold">{t("Võ Song Toàn")}</span>
+        {" · "}
         <a
-          className="rounded-sm font-bold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-current focus-visible:outline-offset-2"
-          href="https://me.cuongit.net"
-          rel="noopener noreferrer"
-          target="_blank"
-          title={t("Trang cá nhân Cường IT (mở tab mới)")}
+          className="rounded-sm font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-current focus-visible:outline-offset-2"
+          href="tel:0943070785"
+          title={t("Liên hệ hỗ trợ: 0943070785")}
         >
-          {t("Cường IT")}
+          0943070785
         </a>
       </span>
       <span className="studio-sidebar-version" title={t("Phiên bản hiện tại")}>

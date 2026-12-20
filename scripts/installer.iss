@@ -6,27 +6,29 @@
 ; Build:  make_installer.bat        (hoac ISCC.exe installer.iss)
 ; Ket qua: dist\CIT-Voice-Studio-v<AppVersion>-win-x86_64.exe
 
-#define AppName        "CIT Voice Studio"
-; Phien ban SAN PHAM CIT Voice Studio - day la so khach nhin thay trong
+#define AppName        "Text-Voice"
+; Phien ban SAN PHAM Text-Voice - day la so nguoi dung nhin thay trong
 ; Add/Remove Programs va phai khop voi so tren GitHub Release.
 ; KHAC voi `version` trong pyproject.toml: cai do la phien ban goi Python
 ; `vieneu`, bam theo engine VieNeu-TTS cua tac gia goc (dang 3.3.0).
 #define AppVersion     "1.1.0"
-#define AppPublisher   "Cuong IT"
-#define AppURL         "https://me.cuongit.net"
-#define AppExeName     "CIT-Voice-Studio.exe"
-#define AppDir         "dist\CIT-Voice-Studio"
+#define AppPublisher   "Võ Song Toàn (SĐT: 0943070785)"
+#define AppURL         "https://github.com/toan-ctdctct/text-voice"
+#define AppSupportPhone "0943070785"
+#define AppExeName     "Text-Voice.exe"
+#define AppDir         "dist\Text-Voice"
 
 [Setup]
 ; File nay nam trong scripts\: moi duong dan tuong doi ben duoi tinh tu goc repo.
 SourceDir=..
-AppId={{8F2A5C41-9D3E-4B7A-A1C6-3E8D5F0B2764}
+AppId={{C4E8A912-3B7D-4F1E-9A52-8D6C1E4B9073}
 AppName={#AppName}
 AppVersion={#AppVersion}
 AppVerName={#AppName} {#AppVersion}
 AppPublisher={#AppPublisher}
 AppPublisherURL={#AppURL}
 AppSupportURL={#AppURL}
+AppSupportPhone={#AppSupportPhone}
 UninstallDisplayName={#AppName}
 UninstallDisplayIcon={app}\{#AppExeName}
 
@@ -51,7 +53,7 @@ ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0
 
 OutputDir=dist
-OutputBaseFilename=CIT-Voice-Studio-v{#AppVersion}-win-x86_64
+OutputBaseFilename=Text-Voice-v{#AppVersion}-win-x86_64
 ; Trang dieu khoan (moi ngon ngu mot file, make_installer.bat sinh) nam o muc Languages.
 SetupIconFile=assets\icons\icon.ico
 ; Cai de len ban cu cung duong dan: Explorer van hien icon cu da luu dem (shortcut,

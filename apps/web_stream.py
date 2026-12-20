@@ -1,5 +1,5 @@
 """
-CIT Voice Studio - Comprehensive Backend API Server (FastAPI + VieNeu-TTS)
+Text-Voice - Comprehensive Backend API Server (FastAPI + VieNeu-TTS)
 ==========================================================================
 Cung cấp toàn bộ các API tính năng tương đương bản Web Studio (Gradio UI):
 - TTS Streaming thời gian thực (WAV 48kHz)
@@ -93,7 +93,7 @@ SAMPLE_RATE = 48_000
 DOCS_DESCRIPTION = """
 ### 🤖 Tài Liệu Kết Nối Cho AI Agent & Lập Trình Viên
 
-CIT Voice Studio tạo giọng nói trên máy người dùng. API công khai gồm:
+Text-Voice tạo giọng nói trên máy người dùng. API công khai gồm:
 - **Tạo audio WAV/MP3**, luồng WAV PCM16 và audio kèm phụ đề SRT.
 - **Mô hình đang chạy**: VieNeu v3 Turbo (48 kHz), v3 Nano (24 kHz), ZeroTTS (48 kHz), Supertonic 3 (44,1 kHz, 31 ngôn ngữ) hoặc Kokoro (24 kHz, 8 ngôn ngữ, không có tiếng Việt). Kiểm tra `/health`, lấy giọng từ `/voices`; không gắn cứng giọng hay tần số.
 - **Dùng giọng nhân bản đã lưu** qua `voice_id`. Tạo giọng ở tab **Nhân bản giọng** bằng micro hoặc file âm thanh kèm cam kết quyền sử dụng; giọng và cam kết chỉ lưu trên máy. Không có API nhân bản công khai từ file (`/api/tts/clone` đã bỏ). Supertonic 3, Kokoro và ZeroTTS chỉ có giọng sẵn.
@@ -113,7 +113,7 @@ Chỉ gửi yêu cầu tạo giọng khi `/health` trả `status: "ok"`. `/strea
 """
 
 app = FastAPI(
-    title="CIT Voice Studio TTS API",
+    title="Text-Voice TTS API",
     version=APP_VERSION,
     description=DOCS_DESCRIPTION,
     docs_url=None,  # apps/api_docs.py: /docs theo ngôn ngữ
@@ -571,7 +571,7 @@ def _friendly_load_error(e: BaseException) -> str:
             )
         return (
             "Chưa có bộ hỗ trợ GPU và không tìm thấy công cụ cài tự động. "
-            "Hãy cập nhật hoặc cài lại đầy đủ bộ CIT Voice Studio mới nhất."
+            "Hãy cập nhật hoặc cài lại đầy đủ bộ Text-Voice mới nhất."
         )
 
     if "onnxruntime" in msg or "dll load failed" in msg:
@@ -743,7 +743,7 @@ def _require_language(text: str) -> None:
         raise HTTPException(
             status_code=400,
             detail="Mô hình đang dùng (Kokoro) không đọc được tiếng Việt. Hãy chuyển sang "
-                   "VieNeu-TTS v3 Turbo trong Cài đặt của CIT Voice Studio.",
+                   "VieNeu-TTS v3 Turbo trong Cài đặt của Text-Voice.",
         )
 
 
@@ -1063,7 +1063,7 @@ async def ui():
         # ui_language() chỉ trả "vi", "en" hoặc "" nên ghép thẳng vào HTML được.
         html = html.replace("<html ", f'<html data-ui-lang="{ui_prefs.ui_language()}" ', 1)
         return Response(html, media_type="text/html", headers={"Cache-Control": "no-cache"})
-    return Response("CIT Voice Studio UI not found. Build the frontend first.", status_code=404, media_type="text/plain")
+    return Response("Text-Voice UI not found. Build the frontend first.", status_code=404, media_type="text/plain")
 
 
 @app.get("/favicon.ico", include_in_schema=False)
@@ -2025,7 +2025,7 @@ async def remove_custom_voice(name: str):
 # Nghe thử giọng trước khi chọn
 # -------------------------------------------------------------
 VOICE_PREVIEW_TEXT = (
-    "Xin chào, đây là giọng đọc mẫu của CIT Voice Studio. "
+    "Xin chào, đây là giọng đọc mẫu của Text-Voice. "
     "Chúc bạn một ngày làm việc thật hiệu quả."
 )
 

@@ -30,7 +30,7 @@ const PRESET_SAMPLES = [
   {
     label: t("Giới thiệu"),
     text: t(
-      "Xin chào các bạn! Chào mừng bạn đến với CIT Voice Studio. Đây là giọng đọc trí tuệ nhân tạo tiếng Việt chất lượng cao, phát âm tự nhiên và truyền cảm."
+      "Xin chào các bạn! Chào mừng bạn đến với Text-Voice. Đây là giọng đọc trí tuệ nhân tạo tiếng Việt chất lượng cao, phát âm tự nhiên và truyền cảm."
     ),
   },
   {
@@ -64,7 +64,7 @@ const PRESET_SAMPLES = [
 const PRESET_SAMPLES_FOREIGN = [
   {
     label: t("Giới thiệu"),
-    text: "Hello everyone! Welcome to CIT Voice Studio. This is a high-quality AI voice that sounds natural and expressive.",
+    text: "Hello everyone! Welcome to Text-Voice. This is a high-quality AI voice that sounds natural and expressive.",
   },
   {
     label: t("Cảm xúc"),

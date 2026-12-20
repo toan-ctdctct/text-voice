@@ -5,7 +5,9 @@ import {
   ExternalLink,
   Globe,
   Lock,
+  Phone,
   Sparkles,
+  User,
   Volume2,
   Zap,
 } from "lucide-react";
@@ -14,8 +16,10 @@ import { t, tServer } from "@/i18n";
 import type { AppUpdateInfo } from "../api";
 import { UpdateCheckButton } from "./AppUpdate";
 
-// Kho ma nguon cua ban CIT Voice Studio (dung o ca the nguon goc lan chan trang).
+// Kho ma nguon cua ban goc CIT Voice Studio (giu theo giay phep Apache-2.0).
 const REPO_CIT = "https://github.com/Cuongyd196/cit-voice-studio";
+const AUTHOR_NAME = t("Võ Song Toàn");
+const AUTHOR_PHONE = "0943070785";
 
 interface AboutTabProps {
   apiUrl: string;
@@ -48,7 +52,7 @@ export const AboutTab: React.FC<AboutTabProps> = ({
             <div>
               <div className="flex flex-wrap items-center gap-2.5">
                 <h2 className="font-black text-2xl text-foreground tracking-tight md:text-3xl">
-                  CIT Voice Studio
+                  Text-Voice
                 </h2>
                 <span className="rounded-full border border-brand-500/30 bg-brand-500/15 px-2.5 py-0.5 font-bold text-brand-600 text-xs uppercase shadow-xs dark:text-brand-400">
                   Desktop Edition{update ? ` v${update.current}` : ""}
@@ -59,6 +63,23 @@ export const AboutTab: React.FC<AboutTabProps> = ({
                   "Giải pháp AI chuyển đổi văn bản thành giọng nói (Text-to-Speech) và nhân bản giọng nói (Voice Cloning) Tiếng Việt chất lượng cao, xử lý hoàn toàn cục bộ (On-Device & Offline)."
                 )}
               </p>
+              <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
+                <span className="inline-flex items-center gap-1.5 rounded-lg border border-brand-500/30 bg-brand-500/10 px-2.5 py-1 font-semibold text-foreground">
+                  <User className="h-3.5 w-3.5 text-brand-600 dark:text-brand-400" />
+                  <span>
+                    {t("Tác giả:")} {AUTHOR_NAME}
+                  </span>
+                </span>
+                <a
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-secondary/70 px-2.5 py-1 font-semibold text-foreground transition-colors hover:bg-secondary"
+                  href={`tel:${AUTHOR_PHONE}`}
+                >
+                  <Phone className="h-3.5 w-3.5 text-brand-600 dark:text-brand-400" />
+                  <span>
+                    {t("Liên hệ:")} {AUTHOR_PHONE}
+                  </span>
+                </a>
+              </div>
               <div className="mt-3">
                 <UpdateCheckButton
                   apiUrl={apiUrl}
@@ -181,16 +202,24 @@ export const AboutTab: React.FC<AboutTabProps> = ({
         </ul>
         <p className="mt-3 border-amber-500/30 border-t pt-2 text-muted-foreground text-xs leading-relaxed">
           {t(
-            "Người dùng tự chịu trách nhiệm trước pháp luật về nội dung mình tạo ra. Tác giả CIT Voice Studio, VieNeu-TTS, Blaze AI, ZeroWeight AI, Supertone và Kokoro không chịu trách nhiệm với việc sử dụng sai mục đích."
+            "Người dùng tự chịu trách nhiệm trước pháp luật về nội dung mình tạo ra. Tác giả Text-Voice, CIT Voice Studio, VieNeu-TTS, Blaze AI, ZeroWeight AI, Supertone và Kokoro không chịu trách nhiệm với việc sử dụng sai mục đích."
           )}
         </p>
       </div>
 
-      {/* 4. Nguồn gốc - một thẻ, không hơn */}
+      {/* 4. Nguồn gốc & Liên hệ */}
       <div className="space-y-3 rounded-xl border border-border/80 bg-card p-5 shadow-xs">
         <p className="text-foreground/90 text-sm leading-relaxed">
-          <strong>CIT Voice Studio</strong> {t("do")}{" "}
-          <strong>{t("Cường IT")}</strong> {t("phát triển, dựa trên")}{" "}
+          <strong>Text-Voice</strong> {t("do")} <strong>{AUTHOR_NAME}</strong> (
+          {t("Liên hệ:")}{" "}
+          <a
+            className="font-bold text-brand-600 hover:underline dark:text-brand-400"
+            href={`tel:${AUTHOR_PHONE}`}
+          >
+            {AUTHOR_PHONE}
+          </a>
+          ) {t("tùy chỉnh và phát hành, dựa trên mã nguồn mở")}{" "}
+          <strong>CIT Voice Studio</strong> ({t("Cường IT")}) {t("và")}{" "}
           <strong>VieNeu-TTS</strong> {t("của tác giả")}{" "}
           <strong>{t("Phạm Nguyễn Ngọc Bảo")}</strong>{" "}
           {t("(giọng tiếng Việt). Bản cải tiến")} <strong>VieNeu-TTS d3</strong>{" "}
@@ -205,9 +234,24 @@ export const AboutTab: React.FC<AboutTabProps> = ({
           )}
         </p>
 
-        {/* Hai kho ma nguon phai ghi RO cua ai. Truoc day chi co mot lien ket ten
-            "GitHub" tro vao repo goc - de hieu nham la repo cua Cuong IT. */}
         <div className="space-y-2 pt-1">
+          <div className="flex flex-wrap items-baseline gap-2 text-xs">
+            <span className="w-28 shrink-0 text-muted-foreground">
+              Text-Voice
+            </span>
+            <span className="inline-flex items-center gap-1 font-bold text-foreground">
+              <User className="h-3.5 w-3.5 text-brand-600 dark:text-brand-400" />
+              <span>{AUTHOR_NAME}</span>
+            </span>
+            <a
+              className="inline-flex items-center gap-1 font-bold text-brand-600 hover:underline dark:text-brand-400"
+              href={`tel:${AUTHOR_PHONE}`}
+            >
+              <Phone className="h-3.5 w-3.5" />
+              <span>{AUTHOR_PHONE}</span>
+            </a>
+          </div>
+
           <div className="flex flex-wrap items-baseline gap-2 text-xs">
             <span className="w-28 shrink-0 text-muted-foreground">
               CIT Voice Studio
@@ -360,13 +404,12 @@ export const AboutTab: React.FC<AboutTabProps> = ({
       {/* 5. Footer */}
       <div className="pt-1 text-center">
         <a
-          className="inline-flex items-center gap-1.5 font-bold text-muted-foreground text-xs transition-colors hover:text-sky-500"
-          href={REPO_CIT}
-          rel="noreferrer"
-          target="_blank"
+          className="inline-flex items-center gap-1.5 font-bold text-muted-foreground text-xs transition-colors hover:text-brand-600 dark:hover:text-brand-400"
+          href={`tel:${AUTHOR_PHONE}`}
         >
-          <span>{t("Cường IT")}</span>
-          <ExternalLink className="h-3 w-3 opacity-70" />
+          <span>
+            {AUTHOR_NAME} · {AUTHOR_PHONE}
+          </span>
         </a>
       </div>
     </div>

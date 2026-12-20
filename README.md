@@ -1,30 +1,28 @@
 <div align="center">
 
-<img src="assets/brand/cit-logo.png" width="104" alt="Logo CIT Voice Studio">
+<img src="assets/brand/cit-logo.png" width="104" alt="Logo Text-Voice">
 
-# CIT Voice Studio
+# Text-Voice
 
 **Chuyển văn bản thành giọng nói tự nhiên ngay trên máy tính của bạn: tiếng Việt và hơn 30 ngôn ngữ khác.**
 
+**Tác giả / Phụ trách phiên bản:** Võ Song Toàn · **Điện thoại liên hệ:** [0943070785](tel:0943070785)
+
 Không cần tài khoản · Không cần Internet sau khi cài · Văn bản và giọng nói không rời khỏi máy
 
-[![Phiên bản mới nhất](https://img.shields.io/github/v/release/Cuongyd196/cit-voice-studio?label=phi%C3%AAn%20b%E1%BA%A3n&color=0f766e)](../../releases/latest)
-[![Lượt tải](https://img.shields.io/github/downloads/Cuongyd196/cit-voice-studio/total?label=l%C6%B0%E1%BB%A3t%20t%E1%BA%A3i&color=0f766e)](../../releases)
 ![Windows · Linux · macOS](https://img.shields.io/badge/Windows%20%C2%B7%20Linux%20%C2%B7%20macOS-334155)
 ![Chạy offline](https://img.shields.io/badge/ch%E1%BA%A1y-offline-16a34a)
 ![Giấy phép Apache 2.0](https://img.shields.io/badge/gi%E1%BA%A5y%20ph%C3%A9p-Apache%202.0-64748b)
 
-**Tiếng Việt** · [English](README.en.md)
+**[⬇ Tải về](#tải-về)** &nbsp;·&nbsp; **[Tính năng](#tính-năng)** &nbsp;·&nbsp; **[API](#kết-nối-từ-phần-mềm-khác-api)** &nbsp;·&nbsp; **[Lỗi thường gặp](#lỗi-thường-gặp)**
 
-**[⬇ Tải về](#tải-về)** &nbsp;·&nbsp; **[Tính năng](#tính-năng)** &nbsp;·&nbsp; **[API](#kết-nối-từ-phần-mềm-khác-api)** &nbsp;·&nbsp; **[Lỗi thường gặp](#lỗi-thường-gặp)** &nbsp;·&nbsp; **[☕ Ủng hộ](#ủng-hộ)**
-
-💖 Muốn ủng hộ để Cường phát triển thêm, xem thông tin tại **[cuongit.net/donate](https://cuongit.net/donate)**.
+*Phiên bản tùy chỉnh dựa trên mã nguồn mở [CIT Voice Studio](https://github.com/Cuongyd196/cit-voice-studio) (Cường IT) và [VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS) (Phạm Nguyễn Ngọc Bảo) theo giấy phép Apache License 2.0.*
 
 <br>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/giao-dien-toi.png">
-  <img src="assets/giao-dien-sang.png" alt="Giao diện CIT Voice Studio 1.0.4: soạn văn bản, gắn thẻ cảm xúc, chọn giọng đọc và tạo giọng nói" width="920">
+  <img src="assets/giao-dien-sang.png" alt="Giao diện Text-Voice: soạn văn bản, gắn thẻ cảm xúc, chọn giọng đọc và tạo giọng nói" width="920">
 </picture>
 
 </div>
@@ -39,6 +37,7 @@ Không cần tài khoản · Không cần Internet sau khi cài · Văn bản v�
 
 ### Có gì mới ở 1.1.0
 
+- **Bản tùy chỉnh Text-Voice (Võ Song Toàn — SĐT: 0943070785)** kèm bộ cài Windows `.exe` đóng gói tự động qua GitHub Actions.
 - **Thêm 8 giọng tiếng Việt**: mô hình **ZeroTTS** của ZeroWeight AI, tải một lần (~300 MB) trong **Cài đặt → Mô hình AI**, chạy bằng CPU. Không nhân bản giọng và không có thẻ cảm xúc, xem [Chọn mô hình theo máy](#chọn-mô-hình-theo-máy).
 - **Tốn ít RAM hơn nhiều**: lúc tạo giọng bằng Turbo INT8, phần xử lý dùng cao nhất khoảng 0,9 GB thay vì 2,3 GB (đo trên Windows, chưa tính cửa sổ giao diện).
 - **Windows: thu nhỏ cửa sổ không còn bị chậm**. Trước đây Windows giảm tốc ứng dụng chạy nền, có máy lâu gấp đôi.
@@ -62,12 +61,10 @@ Chi tiết từng phiên bản: [trang Releases](../../releases).
 
 **[⬇ Trang tải về (Releases)](../../releases/latest)** - chọn đúng file cho máy của bạn:
 
-| Máy của bạn | File tải | Dung lượng |
+| Máy của bạn | File tải | Ghi chú |
 |---|---|---|
-| Windows 10/11 64-bit | `CIT-Voice-Studio-v1.1.0-win-x86_64.exe` | ~361 MB |
-| Linux 64-bit: Ubuntu, Debian, Linux Mint… | `CIT-Voice-Studio-v1.1.0-amd64.deb` | ~456 MB |
-| Mac chip Apple (M1, M2, M3…, arm64), macOS 14 trở lên | `CIT-Voice-Studio-v1.1.0-macos-arm64.dmg` | ~425 MB |
-| Mac chip Intel (x86_64), macOS 13 trở lên | `CIT-Voice-Studio-v1.1.0-macos-x86_64.dmg` | ~442 MB |
+| Windows 10/11 64-bit (bản tùy chỉnh Text-Voice) | `Text-Voice-v1.1.0-win-x86_64.exe` | Đóng gói kèm sẵn mô hình tiếng Việt |
+| Bộ cài gốc v1.1.0 (Windows, Linux `.deb`, macOS `.dmg`) | Xem bản phát hành `v1.1.0-upstream-goc` trong mục Releases | Lưu trữ đầy đủ bộ cài gốc |
 
 Mọi bản đều kèm sẵn mô hình giọng nói: cài xong dùng được ngay, không cần Internet, dữ liệu lưu trực tiếp trên máy bạn.
 

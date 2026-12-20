@@ -1,0 +1,125 @@
+name: Build Windows Installer (.exe)
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Read app version
+        shell: pwsh
+        run: |
+          $match = Select-String -Path scripts/installer.iss -Pattern '^#define\s+AppVersion\s+"([^"]+)"'
+          if (-not $match) { throw "Khong tim thay AppVersion trong scripts/installer.iss" }
+          $ver = $match.Matches[0].Groups[1].Value
+          echo "VERSION=$ver" >> $env:GITHUB_ENV
+          Write-Host "AppVersion = $ver"
+
+      - name: Setup uv & Python 3.12
+        uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: app-desktop/cit-voice-app/package-lock.json
+
+      - name: Install frontend dependencies
+        working-directory: app-desktop/cit-voice-app
+        run: npm ci
+
+      - name: Sync Python desktop dependencies
+        run: uv sync --frozen --group desktop
+
+      - name: Download default Vietnamese AI voice model (VieNeu-TTS v3 Turbo INT8)
+        run: uv run --frozen python scripts/fetch_models.py
+
+      - name: Ensure Inno Setup 6 is installed
+        shell: pwsh
+        run: |
+          $paths = @(
+            "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe",
+            "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe",
+            "$env:ProgramFiles\Inno Setup 6\ISCC.exe"
+          )
+          $found = $paths | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $found) {
+            Write-Host "Installing Inno Setup 6 via Chocolatey..."
+            choco install innosetup -y --no-progress
+          } else {
+            Write-Host "Found Inno Setup: $found"
+          }
+
+      - name: Build Text-Voice Desktop executable
+        shell: cmd
+        run: scripts\build_desktop_exe.bat --no-pause
+
+      - name: Package single-file Windows Installer (.exe)
+        shell: cmd
+        run: scripts\make_installer.bat --no-pause
+
+      - name: Verify installer output
+        shell: pwsh
+        run: |
+          $exe = "dist\Text-Voice-v$($env:VERSION)-win-x86_64.exe"
+          if (-not (Test-Path $exe)) { throw "Khong tim thay file cai dat: $exe" }
+          $info = Get-Item $exe
+          $hash = (Get-FileHash $exe -Algorithm SHA256).Hash
+          Write-Host "Built: $($info.Name) ($([math]::Round($info.Length / 1MB, 1)) MB)"
+          Write-Host "SHA256: $hash"
+
+      - name: Publish installer to GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = "v$($env:VERSION)"
+          $exe = "dist\Text-Voice-v$($env:VERSION)-win-x86_64.exe"
+          $notes = @(
+            "## Text-Voice v$($env:VERSION) (Windows 64-bit)"
+            ""
+            "- **Tác giả / Người phụ trách:** Võ Song Toàn"
+            "- **Điện thoại liên hệ hỗ trợ:** 0943070785"
+            "- **Bộ cài Windows (1 file duy nhất, kèm sẵn mô hình tiếng Việt offline):** ``Text-Voice-v$($env:VERSION)-win-x86_64.exe``"
+            ""
+            "### Hướng dẫn cài đặt nhanh"
+            "1. Tải file ``Text-Voice-v$($env:VERSION)-win-x86_64.exe`` ở mục **Assets** bên dưới."
+            "2. Bấm đúp để cài đặt (nếu Windows SmartScreen hiện cảnh báo *Windows protected your PC*, bấm **More info** -> **Run anyway**)."
+            "3. Mở **Text-Voice** từ Desktop hoặc Start Menu và sử dụng ngay không cần Internet."
+            ""
+            "*Dựa trên mã nguồn mở CIT Voice Studio (Cường IT) và VieNeu-TTS (Phạm Nguyễn Ngọc Bảo) theo giấy phép Apache License 2.0.*"
+          ) -join "`n"
+
+          gh release view $tag --repo $env:GITHUB_REPOSITORY 2>$null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $tag $exe `
+              --repo $env:GITHUB_REPOSITORY `
+              --title "Text-Voice v$($env:VERSION)" `
+              --notes $notes `
+              --latest
+          } else {
+            gh release upload $tag $exe --repo $env:GITHUB_REPOSITORY --clobber
+            gh release edit $tag --repo $env:GITHUB_REPOSITORY --title "Text-Voice v$($env:VERSION)" --notes $notes --latest
+          }
+
+      - name: Upload installer artifact (backup)
+        uses: actions/upload-artifact@v4
+        continue-on-error: true
+        with:
+          name: Text-Voice-v${{ env.VERSION }}-win-x86_64
+          path: dist/Text-Voice-v*-win-x86_64.exe
+          if-no-files-found: error
+          retention-days: 7

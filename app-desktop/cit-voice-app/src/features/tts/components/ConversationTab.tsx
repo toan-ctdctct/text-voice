@@ -43,7 +43,7 @@ const SAMPLE_SCRIPTS = [
   {
     title: t("Tư vấn khách hàng"),
     script: t(
-      "[Tư vấn viên]: Dạ CIT Voice Studio xin nghe! Em có thể hỗ trợ gì cho anh chị ạ?\n[Khách hàng]: [hắng giọng] Chào bạn, mình muốn tích hợp giọng đọc AI vào phần mềm làm video ngắn tự động.\n[Tư vấn viên]: [cười] Dạ vâng, bên em có sẵn API tốc độ cao, hỗ trợ xuất cả chuẩn WAV phòng thu và MP3 nén rất tiện lợi anh nhé!"
+      "[Tư vấn viên]: Dạ Text-Voice xin nghe! Em có thể hỗ trợ gì cho anh chị ạ?\n[Khách hàng]: [hắng giọng] Chào bạn, mình muốn tích hợp giọng đọc AI vào phần mềm làm video ngắn tự động.\n[Tư vấn viên]: [cười] Dạ vâng, bên em có sẵn API tốc độ cao, hỗ trợ xuất cả chuẩn WAV phòng thu và MP3 nén rất tiện lợi anh nhé!"
     ),
   },
   {
@@ -71,7 +71,7 @@ const SAMPLE_SCRIPTS_FOREIGN = [
   },
   {
     title: t("Tư vấn khách hàng"),
-    script: `[Agent]: Thank you for calling CIT Voice Studio! How can I help you today?
+    script: `[Agent]: Thank you for calling Text-Voice! How can I help you today?
 [Customer]: Hi, I'd like to add an AI voice to my short video app.
 [Agent]: <laugh> Of course! We have a fast API that exports both studio-quality WAV and compact MP3.`,
   },

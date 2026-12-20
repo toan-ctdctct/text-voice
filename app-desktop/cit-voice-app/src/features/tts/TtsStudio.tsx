@@ -107,11 +107,11 @@ const DEFAULT_SETTINGS: AppSettings = {
 };
 
 const DEFAULT_TEXT = t(
-  "Xin chào các bạn! Chào mừng đến với CIT Voice Studio. Đây là giải pháp trí tuệ nhân tạo tổng hợp giọng nói tiếng Việt với chất lượng phòng thu 48kHz, hỗ trợ đầy đủ các tính năng: Voice Cloning, Podcast đa người nói và đọc tài liệu PDF."
+  "Xin chào các bạn! Chào mừng đến với Text-Voice. Đây là giải pháp trí tuệ nhân tạo tổng hợp giọng nói tiếng Việt với chất lượng phòng thu 48kHz, hỗ trợ đầy đủ các tính năng: Voice Cloning, Podcast đa người nói và đọc tài liệu PDF."
 );
 // Doan mau khi dang dung mo hinh giong nuoc ngoai (Supertonic, mac dinh tieng Anh).
 const DEFAULT_TEXT_FOREIGN =
-  "Hello and welcome to CIT Voice Studio. This voice runs entirely on your computer, with no internet connection needed. Choose a language and a voice, then press the button to listen.";
+  "Hello and welcome to Text-Voice. This voice runs entirely on your computer, with no internet connection needed. Choose a language and a voice, then press the button to listen.";
 
 // Seed dùng khi bật "Ổn định". Cố định (không ngẫu nhiên) để mở lại app vẫn ra
 // đúng bản cũ; đổi giá trị này sẽ đổi giọng của mọi bản "Ổn định" về sau.

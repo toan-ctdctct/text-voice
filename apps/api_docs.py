@@ -18,7 +18,7 @@ ENGLISH = {
     "info.description": """
 ### 🤖 API Guide for AI Agents & Developers
 
-CIT Voice Studio generates speech on the user's own computer. The public API covers:
+Text-Voice generates speech on the user's own computer. The public API covers:
 - **WAV/MP3 audio**, a WAV PCM16 stream, and audio with SRT subtitles.
 - **The running model**: VieNeu v3 Turbo (48 kHz), v3 Nano (24 kHz), ZeroTTS (48 kHz), Supertonic 3 (44.1 kHz, 31 languages) or Kokoro (24 kHz, 8 languages, no Vietnamese). Check `/health` and get voices from `/voices`; do not hard-code voices or sample rates.
 - **Saved cloned voices** through `voice_id`. Create a voice in the **Voice cloning** tab with a microphone or an audio file and a confirmation of your right to use it; voices and confirmations stay on the computer. There is no public API that clones from a file (`/api/tts/clone` was removed). Supertonic 3, Kokoro and ZeroTTS have built-in voices only.

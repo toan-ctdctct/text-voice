@@ -126,9 +126,7 @@ const SETTINGS_SECTIONS = [
     id: "api",
     label: t("Tích hợp API"),
     icon: Plug,
-    description: t(
-      "Kết nối CIT Voice Studio với ứng dụng và quy trình của bạn."
-    ),
+    description: t("Kết nối Text-Voice với ứng dụng và quy trình của bạn."),
   },
 ] as const;
 type SettingsSection = (typeof SETTINGS_SECTIONS)[number]["id"];
@@ -401,7 +399,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             </span>
             <div>
               <h2 id={titleId}>{t("Cài đặt")}</h2>
-              <p>{t("CIT Voice Studio · Tuỳ chỉnh không gian làm việc")}</p>
+              <p>{t("Text-Voice · Tuỳ chỉnh không gian làm việc")}</p>
             </div>
           </div>
           <button

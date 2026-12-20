@@ -1,16 +1,17 @@
 @echo off
 setlocal
-title CIT Voice Studio - Dong goi Installer
+title Text-Voice - Dong goi Installer
 cd /d "%~dp0.."
 
 echo ================================================================
-echo   CIT Voice Studio - Tao file cai dat (Setup.exe)
+echo   Text-Voice - Tao file cai dat (Setup.exe)
+echo   Tac gia: Vo Song Toan - Lien he: 0943070785
 echo ================================================================
 echo.
 
 :: Phai co ban .exe truoc. Installer chi dong goi, khong build lai.
-if not exist "dist\CIT-Voice-Studio\CIT-Voice-Studio.exe" (
-    echo [ERROR] Chua co dist\CIT-Voice-Studio\CIT-Voice-Studio.exe
+if not exist "dist\Text-Voice\Text-Voice.exe" (
+    echo [ERROR] Chua co dist\Text-Voice\Text-Voice.exe
     echo         Chay build_desktop_exe.bat truoc.
     if not "%1"=="--no-pause" pause
     exit /b 1
@@ -18,7 +19,7 @@ if not exist "dist\CIT-Voice-Studio\CIT-Voice-Studio.exe" (
 
 :: Don file app sinh ra khi chay thu exe trong dist (log, chan doan, bo GPU tu
 :: cai), de ca ban zip nen tu dist cung sach. installer.iss con loai them lan nua.
-set "APPDIR=dist\CIT-Voice-Studio"
+set "APPDIR=dist\Text-Voice"
 for %%F in (cit-voice-studio.log chan-doan.txt gpu-selftest.txt kokoro-selftest.txt) do (
     if exist "%APPDIR%\%%F" del /f /q "%APPDIR%\%%F"
 )
@@ -66,9 +67,9 @@ echo.
 echo ================================================================
 echo  [SUCCESS] Xong.
 echo.
-echo  File gui cho khach - CHI MOT FILE DUY NHAT:
-echo    ^> dist\CIT-Voice-Studio-v^<version^>-win-x86_64.exe  (version lay tu AppVersion trong scripts\installer.iss)
+echo  File gui cho nguoi dung - CHI MOT FILE DUY NHAT:
+echo    ^> dist\Text-Voice-v^<version^>-win-x86_64.exe  (version lay tu AppVersion trong scripts\installer.iss)
 echo.
-echo  Khach bam dup vao do la cai duoc, khong can giai nen gi ca.
+echo  Bam dup vao do la cai duoc, khong can giai nen gi ca.
 echo ================================================================
 if not "%1"=="--no-pause" pause

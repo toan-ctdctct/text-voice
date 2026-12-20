@@ -469,7 +469,7 @@ def install_gpu_deps(on_progress: Optional[Callable[[str], None]] = None,
 
     uv = find_uv()
     if not uv:
-        raise RuntimeError("Bản ứng dụng thiếu công cụ cài GPU. Hãy cập nhật hoặc cài lại bản CIT Voice Studio mới nhất.")
+        raise RuntimeError("Bản ứng dụng thiếu công cụ cài GPU. Hãy cập nhật hoặc cài lại bản Text-Voice mới nhất.")
 
     venv = gpu_venv_dir()
     venv.parent.mkdir(parents=True, exist_ok=True)
