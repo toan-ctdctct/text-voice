@@ -1,0 +1,29 @@
+name: Mirror Upstream v1.1.0 Installers
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download upstream v1.1.0 installers and attach to archive release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p upstream-assets
+          gh release download 1.1.0 -R Cuongyd196/cit-voice-studio --dir upstream-assets --clobber
+          ls -lh upstream-assets
+          if ! gh release view v1.1.0-upstream-goc -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create v1.1.0-upstream-goc upstream-assets/* \
+              -R "$GITHUB_REPOSITORY" \
+              --target upstream-v1.1.0 \
+              --title "Bộ cài gốc CIT Voice Studio v1.1.0 (Lưu trữ)" \
+              --notes "Lưu trữ đầy đủ 4 bộ cài gốc v1.1.0 (Windows .exe, Linux .deb, macOS arm64 & x86_64 .dmg) từ Cuongyd196/cit-voice-studio." \
+              --latest=false
+          else
+            gh release upload v1.1.0-upstream-goc upstream-assets/* -R "$GITHUB_REPOSITORY" --clobber
+          fi
