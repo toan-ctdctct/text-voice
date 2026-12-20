@@ -46,10 +46,10 @@ def test_parse_and_compare_versions():
     assert not au.is_newer("", "1.0.1")
 
 
-def test_off_by_default(client):
+def test_on_by_default(client):
     body = client.get("/api/app/update").json()
-    assert body["enabled"] is False and body["latest"] is None and body["newer"] is False
-    assert client.calls == []  # không tự kết nối mạng khi người dùng chưa bật
+    assert body["enabled"] is True and body["latest"] == "9.0.0" and body["newer"] is True
+    assert len(client.calls) == 1  # tự động kiểm tra bản mới khi mở app
 
 
 def test_reports_newer_release(client):

@@ -10,9 +10,9 @@ người dùng bấm nút (apps/app_updater.py); các bản khác mở trang t�
 - Lúc mở app, giao diện gọi GET /api/app/update. Server hỏi GitHub tối đa một lần
   mỗi ngày (kết quả lưu ở %LOCALAPPDATA%\\CitVoiceStudio\\update-check.json), chờ tối
   đa 5 giây; mất mạng thì trả `error`, giao diện im lặng.
-- Đây là lần duy nhất app tự kết nối Internet, nên MẶC ĐỊNH TẮT: người dùng tự bật
-  trong Cài đặt (PUT /api/app/update-check). Khi tắt, chỉ nút "Kiểm tra cập nhật"
-  ở tab Thông tin (force=1) mới hỏi GitHub.
+- MẶC ĐỊNH BẬT để tự thông báo khi có bản mới; người dùng vẫn có thể tắt trong
+  Cài đặt (PUT /api/app/update-check). Khi tắt, chỉ nút "Kiểm tra cập nhật"
+  ở thanh bên / tab Thông tin (force=1) mới hỏi GitHub.
 - Chỉ gửi một GET tới api.github.com, không kèm văn bản, audio hay thông tin máy.
 """
 from __future__ import annotations
@@ -85,7 +85,7 @@ def cached_latest() -> dict | None:
 
 
 def is_enabled() -> bool:
-    return _read().get("enabled") is True
+    return _read().get("enabled", True) is not False
 
 
 def highlights(body: str) -> list[str]:
@@ -185,7 +185,7 @@ def check(force: bool = False) -> dict:
         cached = state.get("latest") if isinstance(state.get("latest"), dict) else None
         checked_at = state.get("checked_at") if isinstance(state.get("checked_at"), (int, float)) else None
         if not force:
-            if state.get("enabled") is not True:
+            if state.get("enabled", True) is False:
                 return _result(None, checked_at=None)
             if cached and checked_at and time.time() - checked_at < CHECK_INTERVAL_SECONDS:
                 return _result(cached, checked_at=checked_at)

@@ -24,6 +24,7 @@ const AUTHOR_PHONE = "0943070785";
 interface AboutTabProps {
   apiUrl: string;
   engineName?: string;
+  onOpenUpdate?: () => void;
   onUpdateChecked: (info: AppUpdateInfo) => void;
   sampleRate?: number;
   /** Phien ban dang chay + ban moi (tu /api/app/update); null khi chua hoi duoc. */
@@ -32,6 +33,7 @@ interface AboutTabProps {
 
 export const AboutTab: React.FC<AboutTabProps> = ({
   apiUrl,
+  onOpenUpdate,
   onUpdateChecked,
   update,
   engineName = "VieNeu-TTS v3 Turbo",
@@ -85,6 +87,7 @@ export const AboutTab: React.FC<AboutTabProps> = ({
                   apiUrl={apiUrl}
                   info={update}
                   onChecked={onUpdateChecked}
+                  onOpen={onOpenUpdate}
                 />
               </div>
             </div>

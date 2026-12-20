@@ -957,6 +957,7 @@ export const TtsStudio: React.FC = () => {
               apiUrl={settings.apiUrl}
               info={appUpdate}
               onChecked={handleUpdateChecked}
+              onOpen={() => setUpdateDialogOpen(true)}
             />
           </nav>
           <div
@@ -1271,6 +1272,7 @@ export const TtsStudio: React.FC = () => {
                 <AboutTab
                   apiUrl={settings.apiUrl}
                   engineName={engineName}
+                  onOpenUpdate={() => setUpdateDialogOpen(true)}
                   onUpdateChecked={handleUpdateChecked}
                   sampleRate={settings.sampleRate}
                   update={appUpdate}

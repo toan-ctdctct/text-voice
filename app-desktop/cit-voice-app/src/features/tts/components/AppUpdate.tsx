@@ -340,8 +340,9 @@ export const UpdateCheckButton: React.FC<{
   apiUrl: string;
   info: AppUpdateInfo | null;
   onChecked: (info: AppUpdateInfo) => void;
+  onOpen?: () => void;
   variant?: "default" | "sidebar";
-}> = ({ apiUrl, info, onChecked, variant = "default" }) => {
+}> = ({ apiUrl, info, onChecked, onOpen, variant = "default" }) => {
   const [busy, setBusy] = useState(false);
   const [checked, setChecked] = useState(false);
   const [error, setError] = useState("");
@@ -385,16 +386,25 @@ export const UpdateCheckButton: React.FC<{
           {error}
         </span>
       )}
-      {info?.newer && (
-        <a
-          className="font-bold text-brand-600 underline underline-offset-2 dark:text-brand-400"
-          href={info.url}
-          rel="noreferrer"
-          target="_blank"
-        >
-          {t("Tải bản")} {info.latest}
-        </a>
-      )}
+      {info?.newer &&
+        (info.installable && onOpen ? (
+          <button
+            className="font-bold text-brand-600 underline underline-offset-2 hover:text-brand-500 dark:text-brand-400"
+            onClick={onOpen}
+            type="button"
+          >
+            {t("Cập nhật bản")} {info.latest}
+          </button>
+        ) : (
+          <a
+            className="font-bold text-brand-600 underline underline-offset-2 dark:text-brand-400"
+            href={info.url}
+            rel="noreferrer"
+            target="_blank"
+          >
+            {t("Tải bản")} {info.latest}
+          </a>
+        ))}
       {!(error || info?.error) &&
         (checked || info?.checked_at) &&
         !info?.newer && (
@@ -412,7 +422,8 @@ export const SidebarFooter: React.FC<{
   apiUrl: string;
   info: AppUpdateInfo | null;
   onChecked: (info: AppUpdateInfo) => void;
-}> = ({ apiUrl, info, onChecked }) => (
+  onOpen?: () => void;
+}> = ({ apiUrl, info, onChecked, onOpen }) => (
   <footer className="studio-sidebar-footer">
     <div className="studio-sidebar-credit">
       <span>
@@ -434,6 +445,7 @@ export const SidebarFooter: React.FC<{
       apiUrl={apiUrl}
       info={info}
       onChecked={onChecked}
+      onOpen={onOpen}
       variant="sidebar"
     />
   </footer>
