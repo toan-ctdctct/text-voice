@@ -11,7 +11,7 @@
 ; Add/Remove Programs va phai khop voi so tren GitHub Release.
 ; KHAC voi `version` trong pyproject.toml: cai do la phien ban goi Python
 ; `vieneu`, bam theo engine VieNeu-TTS cua tac gia goc (dang 3.3.0).
-#define AppVersion     "1.1.0"
+#define AppVersion     "1.1.1"
 #define AppPublisher   "Võ Song Toàn (SĐT: 0943070785)"
 #define AppURL         "https://github.com/toan-ctdctct/text-voice"
 #define AppSupportPhone "0943070785"

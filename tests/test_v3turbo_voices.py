@@ -15,12 +15,14 @@ VOICES_FILE = Path(__file__).resolve().parents[1] / "src" / "vieneu" / "assets" 
 def test_file_giong_co_25_giong_va_mac_dinh_hai_dang():
     tts = make_tts()
     assert len(tts._preset_voices) == 25
-    assert tts._default_voice == "Hải Đăng"
-    for name in ("Adam bựa", "Thiện Minh", "Hải Đăng", "Thiền Tâm Đức", "Quốc Tuấn"):
+    assert tts._default_voice == "Hưng Xe Tăng"
+    for name in ("Vũ Vũ", "Cường Ngắn", "Hưng Xe Tăng", "Thành HQ", "Quốc Tuấn"):
         assert name in tts._preset_voices
-    # Giọng cũ không mất tên nào (lịch sử, API cũ vẫn gọi được).
-    for name in ("Adam", "Ngọc Huyền", "Minh Đức", "Xuân Vĩnh", "Trúc Ly"):
+    # Giọng cũ vẫn giữ trong aliases hoặc giữ nguyên tên (lịch sử, API cũ vẫn gọi được).
+    for name in ("Adam", "Ngọc Huyền", "Tưởng lớp trưởng", "Xuân Vĩnh", "Trúc Ly"):
         assert name in tts._preset_voices
+    assert tts.resolve_voice_name("Hải Đăng") == "Hưng Xe Tăng"
+    assert tts.resolve_voice_name("Minh Đức") == "Tưởng lớp trưởng"
 
 
 def test_giong_tac_gia_chon_dung_dau_theo_thu_hang():
@@ -34,11 +36,11 @@ def test_giong_tac_gia_chon_dung_dau_theo_thu_hang():
 
 def test_ten_cu_tro_toi_giong_moi():
     tts = make_tts()
-    assert tts.resolve_voice_name("Minh Quân") == "Hải Đăng"
-    assert tts.resolve_voice_name("Minh Quân Pro") == "Hải Đăng"
-    assert tts.get_preset_voice("Minh Quân") is tts._preset_voices["Hải Đăng"]
+    assert tts.resolve_voice_name("Minh Quân") == "Hưng Xe Tăng"
+    assert tts.resolve_voice_name("Minh Quân Pro") == "Hưng Xe Tăng"
+    assert tts.get_preset_voice("Minh Quân") is tts._preset_voices["Hưng Xe Tăng"]
     emb, _ = tts._resolve_ref("Minh Quân", None, True, True)
-    assert np.array_equal(emb, tts._preset_voices["Hải Đăng"]["speaker_emb"])
+    assert np.array_equal(emb, tts._preset_voices["Hưng Xe Tăng"]["speaker_emb"])
     assert tts.resolve_voice_name("Không có") is None
 
 
@@ -57,7 +59,7 @@ def test_giong_nguoi_dung_luu_khong_duoc_danh_dau_va_khong_dang_ky_ten_cu(tmp_pa
     assert tts.load_extra_voices(extra) == 1
     assert tts._preset_voices["Giọng tôi"]["featured"] is None
     assert tts.resolve_voice_name("Adam bựa 2") is None
-    assert tts._default_voice == "Hải Đăng"
+    assert tts._default_voice == "Hưng Xe Tăng"
 
 
 def test_api_voices_gan_co_featured(monkeypatch):
